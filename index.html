@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budha Beib</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-dot"></span>
+        <h1>Budha Beib</h1>
+      </div>
+      <span id="fecha-top" class="fecha"></span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="kanban">Kanban</button>
+      <button class="tab" data-tab="cc">Cuenta corriente</button>
+    </nav>
+
+    <main>
+      <!-- KANBAN -->
+      <section class="section active" id="tab-kanban">
+        <div class="kanban-toolbar">
+          <input type="text" id="new-task-input" placeholder="Nueva tarea...">
+          <button class="btn primary" id="btn-add-task">Agregar</button>
+        </div>
+        <div class="columns">
+          <div class="col" id="col-pendiente" data-col="pendiente">
+            <div class="col-header">
+              <span class="col-title">Pendiente</span>
+              <span class="col-count" id="cnt-pendiente">0</span>
+            </div>
+            <div class="cards" id="cards-pendiente"></div>
+            <div class="add-card">
+              <input type="text" class="quick-input" placeholder="Tarea rápida..." data-col="pendiente">
+              <button class="btn small quick-btn" data-col="pendiente">+</button>
+            </div>
+          </div>
+          <div class="col" id="col-en-progreso" data-col="en-progreso">
+            <div class="col-header">
+              <span class="col-title">En progreso</span>
+              <span class="col-count" id="cnt-en-progreso">0</span>
+            </div>
+            <div class="cards" id="cards-en-progreso"></div>
+            <div class="add-card">
+              <input type="text" class="quick-input" placeholder="Tarea rápida..." data-col="en-progreso">
+              <button class="btn small quick-btn" data-col="en-progreso">+</button>
+            </div>
+          </div>
+          <div class="col" id="col-listo" data-col="listo">
+            <div class="col-header">
+              <span class="col-title">Listo</span>
+              <span class="col-count" id="cnt-listo">0</span>
+            </div>
+            <div class="cards" id="cards-listo"></div>
+            <div class="add-card">
+              <input type="text" class="quick-input" placeholder="Tarea rápida..." data-col="listo">
+              <button class="btn small quick-btn" data-col="listo">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUENTA CORRIENTE -->
+      <section class="section" id="tab-cc">
+        <div class="cc-metrics">
+          <div class="metric">
+            <div class="metric-label">Total ingresos</div>
+            <div class="metric-value income" id="m-ingresos">$0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Total gastos</div>
+            <div class="metric-value expense" id="m-gastos">$0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Saldo actual</div>
+            <div class="metric-value" id="m-saldo">$0</div>
+          </div>
+        </div>
+        <div class="cc-form card">
+          <h3>Registrar movimiento</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="cc-fecha">Fecha</label>
+              <input type="date" id="cc-fecha">
+            </div>
+            <div class="field">
+              <label for="cc-tipo">Tipo</label>
+              <select id="cc-tipo">
+                <option value="ingreso">Ingreso (sueldo)</option>
+                <option value="gasto">Gasto (en su nombre)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cc-desc">Descripción</label>
+              <input type="text" id="cc-desc" placeholder="Ej: Adelanto de quincena">
+            </div>
+            <div class="field">
+              <label for="cc-monto">Monto ($)</label>
+              <input type="number" id="cc-monto" placeholder="0" min="0">
+            </div>
+            <button class="btn primary" id="btn-add-mov">Guardar</button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table class="cc-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Saldo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cc-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/kanban.js"></script>
+  <script src="js/cuentaCorriente.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
